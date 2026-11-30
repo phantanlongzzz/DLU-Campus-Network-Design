@@ -1,0 +1,308 @@
+!
+version 12.2(37)SE1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname CORE-1
+!
+!
+!
+!
+!
+!
+ip routing
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+no ip domain-lookup
+!
+!
+spanning-tree mode rapid-pvst
+spanning-tree vlan 10,20,30,40,50,60-61,70,99,999 priority 4096
+!
+!
+!
+!
+!
+!
+interface Port-channel1
+ description BACKBONE-TO-CORE-2
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,60-61,70,99,999
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface Port-channel2
+ description BACKBONE-TO-DIST-1
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,99,999
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface Port-channel3
+ description BACKBONE-TO-DIST-2
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,99,999
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface Port-channel4
+ description BACKBONE-TO-DIST-3
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,99,999
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface Port-channel5
+ description BACKBONE-TO-DIST-4
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,99,999
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface FastEthernet0/1
+ description LACP-TO-CORE-2
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,60-61,70,99,999
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ channel-group 1 mode active
+!
+interface FastEthernet0/2
+ description LACP-TO-CORE-2
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,60-61,70,99,999
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ channel-group 1 mode active
+!
+interface FastEthernet0/3
+ description LACP-TO-DIST-1
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,99,999
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ channel-group 2 mode active
+!
+interface FastEthernet0/4
+ description LACP-TO-DIST-1
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,99,999
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ channel-group 2 mode active
+!
+interface FastEthernet0/5
+ description LACP-TO-DIST-2
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,99,999
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ channel-group 3 mode active
+!
+interface FastEthernet0/6
+ description LACP-TO-DIST-2
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,99,999
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ channel-group 3 mode active
+!
+interface FastEthernet0/7
+ description LACP-TO-DIST-3
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,99,999
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ channel-group 4 mode active
+!
+interface FastEthernet0/8
+ description LACP-TO-DIST-3
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,99,999
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ channel-group 4 mode active
+!
+interface FastEthernet0/9
+ description LACP-TO-DIST-4
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,99,999
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ channel-group 5 mode active
+!
+interface FastEthernet0/10
+ description LACP-TO-DIST-4
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,99,999
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ channel-group 5 mode active
+!
+interface FastEthernet0/11
+ description UPLINK-TO-SW-SERVER
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 60-61,99,999
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface FastEthernet0/12
+ description UPLINK-TO-SW-DMZ
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 70,99,999
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface FastEthernet0/13
+ description UNUSED
+ shutdown
+!
+interface FastEthernet0/14
+ description UNUSED
+ shutdown
+!
+interface FastEthernet0/15
+ description UNUSED
+ shutdown
+!
+interface FastEthernet0/16
+ description UNUSED
+ shutdown
+!
+interface FastEthernet0/17
+ description UNUSED
+ shutdown
+!
+interface FastEthernet0/18
+ description UNUSED
+ shutdown
+!
+interface FastEthernet0/19
+ description UNUSED
+ shutdown
+!
+interface FastEthernet0/20
+ description UNUSED
+ shutdown
+!
+interface FastEthernet0/21
+ description UNUSED
+ shutdown
+!
+interface FastEthernet0/22
+ description UNUSED
+ shutdown
+!
+interface FastEthernet0/23
+ description UNUSED
+ shutdown
+!
+interface FastEthernet0/24
+ description UNUSED
+ shutdown
+!
+interface GigabitEthernet0/1
+ no switchport
+ ip address 203.0.113.1 255.255.255.252
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/2
+ description UNUSED
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan10
+ description GATEWAY-QUANTRI
+ mac-address 0000.0c35.0901
+ ip address 10.10.10.1 255.255.255.0
+ ip helper-address 10.10.61.10
+!
+interface Vlan20
+ description GATEWAY-GIANGVIEN
+ mac-address 0000.0c35.0902
+ ip address 10.10.20.1 255.255.255.0
+ ip helper-address 10.10.61.10
+!
+interface Vlan30
+ description GATEWAY-SINHVIEN
+ mac-address 0000.0c35.0903
+ ip address 10.10.30.1 255.255.254.0
+ ip helper-address 10.10.61.10
+!
+interface Vlan40
+ description GATEWAY-LAB
+ mac-address 0000.0c35.0904
+ ip address 10.10.40.1 255.255.255.0
+ ip helper-address 10.10.61.10
+!
+interface Vlan50
+ description GATEWAY-CAMERA
+ mac-address 0000.0c35.0905
+ ip address 10.10.50.1 255.255.255.0
+ ip helper-address 10.10.61.10
+!
+interface Vlan60
+ description GATEWAY-ADMIN-SV
+ mac-address 0000.0c35.0906
+ ip address 10.10.60.1 255.255.255.0
+ ip access-group PROTECT-ADMIN out
+!
+interface Vlan61
+ description GATEWAY-DNS-DHCP
+ mac-address 0000.0c35.0907
+ ip address 10.10.61.1 255.255.255.0
+!
+interface Vlan70
+ description GATEWAY-DMZ
+ mac-address 0000.0c35.0908
+ ip address 10.10.70.1 255.255.255.0
+!
+interface Vlan99
+ description MANAGEMENT-SVI
+ mac-address 0000.0c35.0909
+ ip address 10.10.99.2 255.255.255.0
+!
+ip classless
+ip route 0.0.0.0 0.0.0.0 203.0.113.2 
+!
+ip flow-export version 9
+!
+!
+ip access-list extended PROTECT-ADMIN
+ permit ip 10.10.10.0 0.0.0.255 10.10.60.0 0.0.0.255
+ deny ip any 10.10.60.0 0.0.0.255
+ permit ip any any
+!
+!
+!
+!
+!
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+!
+!
+!
+end
+

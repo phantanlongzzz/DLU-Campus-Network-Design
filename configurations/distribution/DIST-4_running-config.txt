@@ -1,0 +1,184 @@
+!
+version 15.0
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname DIST-4
+!
+!
+!
+no ip domain-lookup
+!
+!
+!
+spanning-tree mode rapid-pvst
+spanning-tree extend system-id
+!
+interface Port-channel1
+ description BACKBONE-TO-CORE-1
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,99,999
+ switchport mode trunk
+!
+interface Port-channel2
+ description BACKBONE-TO-CORE-2
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,99,999
+ switchport mode trunk
+!
+interface FastEthernet0/1
+ description LACP-TO-CORE-1
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,99,999
+ switchport mode trunk
+ channel-group 1 mode active
+!
+interface FastEthernet0/2
+ description LACP-TO-CORE-1
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,99,999
+ switchport mode trunk
+ channel-group 1 mode active
+!
+interface FastEthernet0/3
+ description LACP-TO-CORE-2
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,99,999
+ switchport mode trunk
+ channel-group 2 mode active
+!
+interface FastEthernet0/4
+ description LACP-TO-CORE-2
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,99,999
+ switchport mode trunk
+ channel-group 2 mode active
+!
+interface FastEthernet0/5
+ description UPLINK-TO-SW25
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,99,999
+ switchport mode trunk
+!
+interface FastEthernet0/6
+ description UPLINK-TO-SW26
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 30,50,99,999
+ switchport mode trunk
+!
+interface FastEthernet0/7
+ description UPLINK-TO-SW27
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 30,40,50,99,999
+ switchport mode trunk
+!
+interface FastEthernet0/8
+ description UPLINK-TO-SW28
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 30,50,99,999
+ switchport mode trunk
+!
+interface FastEthernet0/9
+ description UPLINK-TO-SW29
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 30,50,99,999
+ switchport mode trunk
+!
+interface FastEthernet0/10
+ description UPLINK-TO-SW30
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 20,30,50,99,999
+ switchport mode trunk
+!
+interface FastEthernet0/11
+ description UPLINK-TO-SW31
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 30,50,99,999
+ switchport mode trunk
+!
+interface FastEthernet0/12
+ description UPLINK-TO-SW32
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 30,50,99,999
+ switchport mode trunk
+!
+interface FastEthernet0/13
+ description UNUSED
+ shutdown
+!
+interface FastEthernet0/14
+ description UNUSED
+ shutdown
+!
+interface FastEthernet0/15
+ description UNUSED
+ shutdown
+!
+interface FastEthernet0/16
+ description UNUSED
+ shutdown
+!
+interface FastEthernet0/17
+ description UNUSED
+ shutdown
+!
+interface FastEthernet0/18
+ description UNUSED
+ shutdown
+!
+interface FastEthernet0/19
+ description UNUSED
+ shutdown
+!
+interface FastEthernet0/20
+ description UNUSED
+ shutdown
+!
+interface FastEthernet0/21
+ description UNUSED
+ shutdown
+!
+interface FastEthernet0/22
+ description UNUSED
+ shutdown
+!
+interface FastEthernet0/23
+ description UNUSED
+ shutdown
+!
+interface FastEthernet0/24
+ description UNUSED
+ shutdown
+!
+interface GigabitEthernet0/1
+ description UNUSED
+ shutdown
+!
+interface GigabitEthernet0/2
+ description UNUSED
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan99
+ description MANAGEMENT-SVI
+ ip address 10.10.99.14 255.255.255.0
+!
+!
+!
+!
+line con 0
+!
+line vty 0 4
+ login
+line vty 5 15
+ login
+!
+!
+!
+!
+end
+

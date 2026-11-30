@@ -1,0 +1,30 @@
+# Windows system files
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Microsoft Office temporary files
+~$*.docx
+~$*.xlsx
+~$*.pptx
+*.tmp
+
+# Backup and temporary files
+*.bak
+*.old
+*.log
+*.swp
+Backup/
+backup/
+
+# Editor settings
+.vscode/
+.idea/
+
+# Sensitive local files
+.env
+.env.*
+*.pem
+*.key
+credentials.txt
+private/

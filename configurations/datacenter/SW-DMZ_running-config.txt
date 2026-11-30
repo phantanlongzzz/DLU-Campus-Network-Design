@@ -1,0 +1,153 @@
+!
+version 15.0
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname SW-DMZ
+!
+!
+!
+no ip domain-lookup
+!
+!
+!
+spanning-tree mode rapid-pvst
+spanning-tree extend system-id
+!
+interface FastEthernet0/1
+ description DLU-WEB
+ switchport access vlan 70
+ switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky 
+ switchport port-security violation restrict 
+ switchport port-security mac-address sticky 0060.5CC2.5D48
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/2
+ description UNUSED
+ shutdown
+!
+interface FastEthernet0/3
+ description UNUSED
+ shutdown
+!
+interface FastEthernet0/4
+ description UNUSED
+ shutdown
+!
+interface FastEthernet0/5
+ description UNUSED
+ shutdown
+!
+interface FastEthernet0/6
+ description UNUSED
+ shutdown
+!
+interface FastEthernet0/7
+ description UNUSED
+ shutdown
+!
+interface FastEthernet0/8
+ description UNUSED
+ shutdown
+!
+interface FastEthernet0/9
+ description UNUSED
+ shutdown
+!
+interface FastEthernet0/10
+ description UNUSED
+ shutdown
+!
+interface FastEthernet0/11
+ description UNUSED
+ shutdown
+!
+interface FastEthernet0/12
+ description UNUSED
+ shutdown
+!
+interface FastEthernet0/13
+ description UNUSED
+ shutdown
+!
+interface FastEthernet0/14
+ description UNUSED
+ shutdown
+!
+interface FastEthernet0/15
+ description UNUSED
+ shutdown
+!
+interface FastEthernet0/16
+ description UNUSED
+ shutdown
+!
+interface FastEthernet0/17
+ description UNUSED
+ shutdown
+!
+interface FastEthernet0/18
+ description UNUSED
+ shutdown
+!
+interface FastEthernet0/19
+ description UNUSED
+ shutdown
+!
+interface FastEthernet0/20
+ description UNUSED
+ shutdown
+!
+interface FastEthernet0/21
+ description UNUSED
+ shutdown
+!
+interface FastEthernet0/22
+ description UNUSED
+ shutdown
+!
+interface FastEthernet0/23
+ description UNUSED
+ shutdown
+!
+interface FastEthernet0/24
+ description UNUSED
+ shutdown
+!
+interface GigabitEthernet0/1
+ description UPLINK-TO-CORE-1
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 70,99,999
+ switchport mode trunk
+!
+interface GigabitEthernet0/2
+ description UNUSED
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan99
+ description MANAGEMENT-SVI
+ ip address 10.10.99.21 255.255.255.0
+!
+!
+!
+!
+line con 0
+!
+line vty 0 4
+ login
+line vty 5 15
+ login
+!
+!
+!
+!
+end
+
